@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arcs &amp; Spotlights | Shonen &amp; Shadow</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="brand-title">Shonen &amp; <span>Shadow</span></h1>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">World &amp; Lore</a></li>
+          <li><a href="gallery.html" class="active">Arcs &amp; Spotlights</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-panel">
+      <h2>Featured Story Arcs &amp; Character Archetypes</h2>
+      <p>
+        Browse four archetype spotlights inspired by dark-fantasy and shonen action classics.
+      </p>
+    </section>
+
+    <section class="energy-widget" aria-label="Energy Output Gauge">
+      <div class="energy-header">
+        <span class="energy-label">⚡ Cursed / Shadow Output Gauge</span>
+        <div class="energy-controls">
+          <button type="button" id="surge-btn" class="action-btn">Surge +20%</button>
+          <button type="button" id="reset-btn" class="action-btn secondary">Reset</button>
+        </div>
+      </div>
+      <div class="meter-track">
+        <div id="energy-fill" class="meter-fill"></div>
+      </div>
+      <p id="energy-status" class="energy-status">🌑 STEADY RESERVE (65%): Click Surge Output to charge.</p>
+      <p id="card-readout" style="margin-top: 0.35rem; color: var(--text-muted); font-size: 0.9rem;">Click any card below to lock in a spotlight readout.</p>
+    </section>
+
+    <section>
+      <h2 class="section-heading">Spotlight Roster</h2>
+      <div class="card-grid">
+        <article class="anime-card">
+          <span class="card-tag">Spatial Control</span>
+          <h3>The Limitless Tactician</h3>
+          <p>
+            Unpredictable, razor-sharp, and impossible to corner—controls spacing and flips the
+            pace of a fight in seconds.
+          </p>
+        </article>
+        <article class="anime-card">
+          <span class="card-tag">Shadow Legion</span>
+          <h3>The Sovereign Summoner</h3>
+          <p>
+            Commands a legion of loyal shadow vanguard units that adapt to terrain and overwhelm
+            lone targets.
+          </p>
+        </article>
+        <article class="anime-card">
+          <span class="card-tag">Close Quarters</span>
+          <h3>The Relentless Striker</h3>
+          <p>
+            Closes distance with raw speed and precision strikes, turning every opening into a
+            decisive combo.
+          </p>
+        </article>
+        <article class="anime-card">
+          <span class="card-tag">Raid Boss</span>
+          <h3>The Ancient Calamity</h3>
+          <p>
+            A towering endgame threat with overwhelming presence that forces every faction to adapt.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="info-box">
+      <h3>Continue Browsing</h3>
+      <p>
+        Go back to <a href="index.html" class="inline-link">Home</a> or read more in
+        <a href="about.html" class="inline-link">World &amp; Lore</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Shonen &amp; Shadow — Spotlight Roster</p>
+  </footer>
+
+  <script>
+    (function () {
+      const surgeBtn = document.getElementById("surge-btn");
+      const resetBtn = document.getElementById("reset-btn");
+      const meterFill = document.getElementById("energy-fill");
+      const statusText = document.getElementById("energy-status");
+      const cards = document.querySelectorAll(".anime-card");
+      const readout = document.getElementById("card-readout");
+
+      let power = 65;
+
+      function renderMeter() {
+        if (!meterFill || !statusText) return;
+        meterFill.style.width = power + "%";
+        if (power >= 100) {
+          statusText.textContent = "⚡ OVERDRIVE (100%): Domain & Shadow Reserve Maxed!";
+        } else if (power >= 75) {
+          statusText.textContent = "🔥 HIGH OUTPUT (" + power + "%): Blitz & Barrier Ready.";
+        } else {
+          statusText.textContent = "🌑 STEADY RESERVE (" + power + "%): Click Surge Output to charge.";
+        }
+      }
+
+      if (surgeBtn) {
+        surgeBtn.addEventListener("click", function () {
+          power = Math.min(100, power + 20);
+          renderMeter();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          power = 65;
+          renderMeter();
+        });
+      }
+
+      cards.forEach(function (card) {
+        card.addEventListener("click", function () {
+          cards.forEach(function (c) { c.classList.remove("selected"); });
+          card.classList.add("selected");
+          const title = card.querySelector("h3") ? card.querySelector("h3").textContent : "Entry";
+          if (readout) {
+            readout.textContent = "Selected Spotlight: " + title + " — Tactical profile locked in.";
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
